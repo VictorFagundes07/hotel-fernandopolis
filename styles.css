@@ -517,7 +517,18 @@ main:focus { outline: none; }
   }
 
   .enhanced .primary-nav a { justify-content: space-between; padding: 6px 14px; border-radius: 12px; font-size: .91rem; }
-  .enhanced .primary-nav a::after { content: '›'; position: static; width: auto; height: auto; transform: none; background: none; color: inherit; font-size: 1.3rem; line-height: 1; }
+  .enhanced .primary-nav a::after {
+    content: '';
+    position: static;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-right: 3px;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    background: none;
+    transform: rotate(45deg);
+  }
   .enhanced .primary-nav a[aria-current] { background: var(--linen); }
   .enhanced .primary-nav .nav-reserve { margin-top: 3px; background: var(--forest); color: var(--white); }
   .menu-symbol, .menu-symbol::before, .menu-symbol::after { width: 17px; height: 1.5px; background: currentColor; }

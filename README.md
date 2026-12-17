@@ -1,6 +1,8 @@
 # Hotel Fernandópolis
 
-Landing page estática em português. Abra `index.html` diretamente no navegador ou sirva a pasta com `python -m http.server 8000` e acesse `http://localhost:8000`.
+Landing page estática em português. [Abra o site publicado no GitHub Pages](https://victorfagundes07.github.io/hotel-fernandopolis/).
+
+Para testar localmente, abra `index.html` no navegador ou sirva a pasta com `python -m http.server 8000` e acesse `http://localhost:8000`.
 
 O conteúdo, as âncoras e os destinos externos estão em `index.html`. O cabeçalho e o mapa do site no rodapé dão acesso às seções. Os carrosséis de gastronomia e de academia e eventos aceitam gestos, setas visíveis e teclas de direção. As imagens continuam disponíveis para ampliação e a página respeita a preferência por movimento reduzido. O mapa interativo de localização é incorporado do Google Maps e depende de conexão.
 
@@ -26,7 +28,7 @@ A seção Contato reúne esses canais. Os ícones de WhatsApp e Instagram foram 
 - As 11 imagens de ambientes foram fornecidas para o projeto e estão em `assets/images` no formato WebP. A recepção tem uma variante de 640 px para telas menores.
 - O logotipo vem do motor de reservas e o monograma do ícone vem da imagem pública do perfil. [Motor de reservas do hotel](https://fernandopolis.reservastrul.com.br/) · [Instagram](https://www.instagram.com/hotelfernandopolis/)
 
-As fotos e as fontes são servidas localmente. Ao definir o domínio de publicação, use uma URL absoluta desse domínio em `og:image`.
+As fotos e as fontes são servidas pelo site. Ao trocar o domínio de publicação, atualize os endereços em `canonical`, `og:url` e `og:image` no HTML.
 
 ## Verificação
 
