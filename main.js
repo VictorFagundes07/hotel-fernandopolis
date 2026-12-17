@@ -109,17 +109,22 @@ window.addEventListener('scroll', scheduleCurrentSection, { passive: true });
 window.addEventListener('resize', scheduleCurrentSection);
 scheduleCurrentSection();
 
-if ('IntersectionObserver' in window && motion.matches) {
+if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const { top, bottom } = entry.boundingClientRect;
-      if (top >= window.innerHeight || bottom <= 0) entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+    const entering = entries.filter((entry) => entry.isIntersecting);
+    for (const [index, { target }] of entering.entries()) {
+      target.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 45}ms`);
+      target.classList.replace('reveal-pending', 'reveal-visible');
+      observer.unobserve(target);
     }
-  }, { rootMargin: '96px 0px', threshold: 0 });
+  });
 
-  document.querySelectorAll('[data-reveal]').forEach((item) => revealObserver.observe(item));
+  const belowFold = [...document.querySelectorAll('[data-reveal]')]
+    .filter((item) => item.getBoundingClientRect().top >= window.innerHeight);
+  for (const item of belowFold) {
+    item.classList.add('reveal-pending');
+    revealObserver.observe(item);
+  }
 }
 
 function setupCarousel(carousel) {

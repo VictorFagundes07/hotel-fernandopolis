@@ -256,7 +256,12 @@ main:focus { outline: none; }
 [data-enter] .hero-copy { animation: entrance .85s var(--ease) both; }
 [data-enter] .hero-stage { animation: photo-entrance 1.22s var(--ease); }
 [data-enter] .hero-tray { animation: entrance .9s .19s var(--ease) both; }
-[data-reveal].is-visible { animation: section-entrance .49s var(--ease) both; }
+[data-enter] .hero-views:not([hidden]) { animation: entrance .8s .16s var(--ease) both; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending:not(:focus-within) { opacity: 0; translate: 0 18px; }
+  .reveal-visible:not(:focus-within) { animation: section-entrance .66s var(--ease) var(--reveal-delay, 0ms) backwards; }
+}
 
 @keyframes entrance {
   from { opacity: 0; transform: translateY(24px); }
@@ -269,8 +274,8 @@ main:focus { outline: none; }
 }
 
 @keyframes section-entrance {
-  from { opacity: .86; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 .photo { position: relative; min-width: 0; overflow: hidden; border-radius: var(--radius); background: #ddd8cb; }
