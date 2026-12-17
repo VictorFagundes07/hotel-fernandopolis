@@ -1,7 +1,7 @@
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.primary-nav');
-const compact = window.matchMedia('(max-width: 1120px)');
+const compact = window.matchMedia('(max-width: 1180px)');
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 const menuLabel = menu.querySelector('span');
 

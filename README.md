@@ -11,13 +11,15 @@ A revisão se inspira na abertura em tela larga, na posição da reserva e no ri
 | Ação | Destino |
 | --- | --- |
 | Consultar datas e reservar | [Motor de reservas do hotel](https://fernandopolis.reservastrul.com.br/) |
-| Falar com a central | [WhatsApp da central de reservas](https://wa.me/5531972327484) |
+| Falar com o hotel | [WhatsApp do hotel](https://wa.me/5517997378348?text=Ol%C3%A1) |
 | Abrir localização | [Hotel Fernandópolis no Google Maps](https://maps.app.goo.gl/uKaxDVKJzKPFpViq8) |
 | Ver o perfil | [Instagram do Hotel Fernandópolis](https://www.instagram.com/hotelfernandopolis/) |
 | Ligar para a recepção | [(17) 3348-1940](tel:+551733481940) |
 | Escrever para reservas | [E-mail da central](mailto:reservas@hotelfernandopolis.com) |
 
-A central de reservas publica o WhatsApp, o mapa e o e-mail. A Prefeitura confirma o telefone da recepção, o endereço, as comodidades e o bistrô. [Motor de reservas do hotel](https://fernandopolis.reservastrul.com.br/) · [Turismo de Fernandópolis](https://turismofernandopolis.com.br/estadias/hotel/hotel-fernandopolis)
+O WhatsApp principal vem da bio do hotel. O motor de reservas publica o mapa e o e-mail, e a Prefeitura confirma o telefone da recepção, o endereço e as comodidades. [Perfil oficial do hotel](https://www.instagram.com/hotelfernandopolis/) · [Motor de reservas](https://fernandopolis.reservastrul.com.br/) · [Turismo de Fernandópolis](https://turismofernandopolis.com.br/estadias/hotel/hotel-fernandopolis)
+
+A seção Contato reúne esses canais. Os ícones de WhatsApp e Instagram foram reaproveitados de `Maresias Barbearia/assets/icons`.
 
 ## Imagens
 
