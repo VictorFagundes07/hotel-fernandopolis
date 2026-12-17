@@ -5,6 +5,10 @@ const compact = window.matchMedia('(max-width: 1180px)');
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 const menuLabel = menu.querySelector('span');
 
+function isPlainClick(event) {
+  return !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
 function setMenu(open) {
   header.toggleAttribute('data-menu-open', open);
   menu.setAttribute('aria-expanded', String(open));
@@ -18,8 +22,21 @@ compact.addEventListener('change', () => setMenu(false));
 
 header.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
-  if (!header.hasAttribute('data-menu-open') || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!header.hasAttribute('data-menu-open') || !link || !isPlainClick(event)) return;
   setMenu(false);
+});
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || link.matches('.skip-link') || !isPlainClick(event) || !motion.matches) return;
+
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target || Math.abs(target.getBoundingClientRect().top - header.offsetHeight) > window.innerHeight * 1.6) return;
+
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  event.preventDefault();
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 document.addEventListener('keydown', (event) => {
@@ -64,29 +81,45 @@ viewPicker.addEventListener('click', async (event) => {
   activeView = button;
 });
 
-if ('IntersectionObserver' in window) {
-  const navLinks = [...nav.querySelectorAll('a')];
-  const sectionObserver = new IntersectionObserver((entries) => {
-    const active = entries.find((entry) => entry.isIntersecting)?.target.id;
-    for (const link of navLinks) {
-      if (link.hash === `#${active}`) link.setAttribute('aria-current', 'location');
-      else if (active || entries.some((entry) => `#${entry.target.id}` === link.hash)) link.removeAttribute('aria-current');
-    }
-  }, { rootMargin: '-19% 0px -60% 0px' });
+const navLinks = new Map([...nav.querySelectorAll('a[href^="#"]')].map((link) => [link.hash.slice(1), link]));
+const navSections = [...document.querySelectorAll('main > section[id]')].filter((section) => navLinks.has(section.id));
+let currentNavLink;
+let navFrame = 0;
 
-  for (const link of navLinks) sectionObserver.observe(document.querySelector(link.hash));
-
-  if (motion.matches) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: .19 });
-
-    document.querySelectorAll('[data-reveal]').forEach((item) => revealObserver.observe(item));
+function updateCurrentSection() {
+  navFrame = 0;
+  const guide = header.offsetHeight + Math.min(120, window.innerHeight * .16);
+  let visibleLink = navLinks.get(navSections[0]?.id);
+  for (const section of navSections) {
+    if (section.getBoundingClientRect().top > guide) break;
+    visibleLink = navLinks.get(section.id);
   }
+
+  if (visibleLink === currentNavLink) return;
+  currentNavLink?.removeAttribute('aria-current');
+  visibleLink?.setAttribute('aria-current', 'location');
+  currentNavLink = visibleLink;
+}
+
+function scheduleCurrentSection() {
+  if (!navFrame) navFrame = requestAnimationFrame(updateCurrentSection);
+}
+
+window.addEventListener('scroll', scheduleCurrentSection, { passive: true });
+window.addEventListener('resize', scheduleCurrentSection);
+scheduleCurrentSection();
+
+if ('IntersectionObserver' in window && motion.matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const { top, bottom } = entry.boundingClientRect;
+      if (top >= window.innerHeight || bottom <= 0) entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '96px 0px', threshold: 0 });
+
+  document.querySelectorAll('[data-reveal]').forEach((item) => revealObserver.observe(item));
 }
 
 function setupCarousel(carousel) {
