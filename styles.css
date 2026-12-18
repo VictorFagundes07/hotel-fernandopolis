@@ -62,7 +62,7 @@ h3 { font-size: clamp(29px, 3vw, 41px); letter-spacing: -.035em; }
 h1 em, h2 em { color: var(--accent); font-weight: inherit; }
 p { max-width: 44ch; color: var(--muted); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-main:focus { outline: none; }
+main:focus-visible { outline-offset: -3px; }
 
 .wrap { width: min(100% - 2 * var(--gutter), 1360px); margin-inline: auto; }
 .section { padding-block: clamp(84px, 9.3vw, 146px); }
@@ -321,6 +321,8 @@ main:focus { outline: none; }
   gap: clamp(26px, 5vw, 76px);
 }
 
+.dining-copy h2 { font-size: min(5.05vw, 78px); }
+.dining-copy h2 em { display: block; }
 .dining-copy p { margin-top: 22px; }
 .facilities { background: var(--paper); }
 .facilities-copy em { display: block; }
@@ -472,6 +474,58 @@ main:focus { outline: none; }
 .lightbox-close { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 24px; line-height: 1; }
 .lightbox img { max-height: min(78dvh, calc(94dvh - 78px)); max-width: 100%; object-fit: contain; }
 
+.bistro-header { grid-template-columns: 1fr auto; }
+.bistro {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: calc(100svh - var(--header));
+  padding-top: clamp(12px, 2vw, 28px);
+}
+.bistro-hall {
+  width: 100%;
+  height: min(53svh, 570px);
+  object-fit: cover;
+  object-position: center 58%;
+  border-radius: var(--radius-wide);
+  animation: photo-entrance 1s var(--ease);
+}
+.bistro-intro, .bistro-visit .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  padding-block: clamp(42px, 5vw, 88px);
+}
+.bistro-intro {
+  grid-template-columns: min(40%, 360px) minmax(0, 540px);
+  justify-content: center;
+  padding-block: clamp(24px, 4svh, 64px);
+  animation: entrance .8s var(--ease);
+}
+.bistro-logo { width: clamp(170px, 24svh, 240px); height: auto; margin-inline: auto; }
+.bistro-visit em { display: block; }
+.bistro-intro p { font-size: clamp(1rem, 1.35vw, 1.25rem); }
+.bistro-intro p, .dish-grid p { color: var(--ink); }
+.bistro-actions { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 24px; }
+.ifood-button { gap: 10px; padding: 8px 16px 8px 8px; }
+.ifood-button .channel-icon { border-radius: 50%; }
+.bistro-menu { background: var(--linen); padding-block: clamp(52px, 7vw, 116px); }
+.bistro-menu .section-head { grid-template-columns: 1fr auto; }
+.bistro-menu .button { justify-self: end; }
+.dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 40px); }
+.dish-grid article { display: grid; grid-template-rows: auto 1fr auto; }
+.dish-grid p { margin-block: 10px 24px; }
+.dish-grid .photo { aspect-ratio: 1.36; }
+.dish-grid img { transition: transform .65s var(--ease); }
+.bistro-visit { background: var(--forest); color: var(--white); }
+.bistro-visit .wrap { grid-template-columns: 1.1fr .85fr 1fr; }
+.bistro-visit h2 { font-size: clamp(42px, 4vw, 64px); }
+.bistro-visit em { color: var(--gold); }
+.bistro-visit dl div { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.bistro-visit dl div + div { border-top: 1px solid #66746a; }
+.bistro-visit address { font-style: normal; justify-self: end; }
+.bistro-visit .text-link { color: var(--gold); }
+
 @media (hover: hover) {
   .button:hover { transform: translateY(-2px); background: var(--forest-hover); box-shadow: var(--shadow); }
   .button:active { transform: translateY(1px); }
@@ -481,7 +535,7 @@ main:focus { outline: none; }
   .contact-button:hover .channel-arrow { color: var(--forest); background: var(--white); }
   .contact-location:hover .contact-photo { transform: scale(1.032); }
   .text-link:hover::after, .primary-nav a:hover::after, .footer-nav a:hover::after, .footer-map a:hover::after { transform: scaleX(1); }
-  .gallery-link:hover img { transform: scale(1.028); }
+  .gallery-link:hover img, .dish-grid .photo:hover img { transform: scale(1.028); }
   .gallery-link:hover .enlarge, .lightbox-close:hover { background: var(--forest); color: var(--white); }
   .faq-list summary:hover { color: var(--accent); }
   .hero-views button:hover:not([aria-pressed="true"]) { background: rgb(255 252 246 / .15); }
@@ -560,6 +614,9 @@ main:focus { outline: none; }
   .contact-content h2 { font-size: clamp(44px, 9.3vw, 66px); }
   .contact-location { width: 100%; height: clamp(202px, 58vw, 410px); min-height: 0; }
   .contact-photo { object-position: 50% 42%; }
+  .bistro-visit .wrap { grid-template-columns: 1fr 1fr; }
+  .bistro-visit h2 { grid-column: 1 / -1; }
+  .bistro-visit em { display: inline; }
 }
 
 @media (max-width: 760px) {
@@ -585,7 +642,30 @@ main:focus { outline: none; }
   .room-copy { padding: 13px 11px 10px; }
   .section-link { margin-top: 18px; }
   .experience-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .dining-copy h2 { font-size: clamp(41px, 10vw, 64px); }
   .dining-copy p { margin-top: 16px; }
+  .bistro-hall { height: min(93vw, 46svh); }
+  .bistro-intro, .bistro-menu .section-head, .dish-grid, .bistro-visit .wrap { grid-template-columns: 1fr; }
+  .bistro-intro {
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    gap: 20px;
+    padding-block: 0 44px;
+    text-align: center;
+  }
+  .bistro-logo {
+    position: relative;
+    width: clamp(150px, 44vw, 190px);
+    margin-top: -38%;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px var(--paper);
+  }
+  .bistro-actions { gap: 12px 20px; justify-content: center; }
+  .bistro-menu .button { justify-self: start; }
+  .dish-grid { gap: 38px; }
+  .dish-grid p { margin-block: 6px 16px; }
+  .bistro-visit .wrap { gap: 22px; }
+  .bistro-visit address { justify-self: start; }
   .facilities-copy dl { margin-top: 19px; }
   .carousel-track .carousel-slide { aspect-ratio: 1.18; }
   .carousel-controls:not([hidden]) { padding-left: 5px; }
@@ -632,6 +712,9 @@ main:focus { outline: none; }
 }
 
 @media (max-width: 360px) {
+  .bistro-header .brand img { width: 125px; }
+  .bistro-header .text-link { font-size: .8rem; gap: 6px; }
+  .bistro-actions .button { width: 100%; }
   .hero-stage { min-height: 318px; }
   .hero-inner { padding-top: 22px; padding-bottom: 40px; }
   .hero-copy p { font-size: .92rem; }
@@ -648,7 +731,7 @@ main:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .gallery-link:hover img { transform: none; }
+  .gallery-link:hover img, .dish-grid .photo:hover img { transform: none; }
   .carousel-track .carousel-slide img { opacity: 1; transform: none; }
   .contact-location:hover .contact-photo, .contact-channel:hover .channel-arrow, .contact-location:hover .channel-arrow { transform: none; }
 }
