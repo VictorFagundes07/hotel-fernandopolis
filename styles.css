@@ -474,7 +474,21 @@ main:focus-visible { outline-offset: -3px; }
 .lightbox-close { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 24px; line-height: 1; }
 .lightbox img { max-height: min(78dvh, calc(94dvh - 78px)); max-width: 100%; object-fit: contain; }
 
-.bistro-header { grid-template-columns: 1fr auto; }
+.error-header, .bistro-header { grid-template-columns: 1fr auto; }
+.error-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  min-height: calc(100svh - var(--header));
+  padding-block: clamp(32px, 5vw, 76px);
+}
+.error-code { font-size: .875rem; font-weight: 600; color: var(--accent); }
+.error-page h1 { margin: 16px 0 24px; font-size: clamp(54px, 7.45vw, 112px); }
+.error-page h1 em { display: block; }
+.error-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; }
+.error-photo { width: 100%; height: min(72svh, 54vw, 780px); object-fit: cover; border-radius: var(--radius-wide); }
+
 .bistro {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -644,6 +658,9 @@ main:focus-visible { outline-offset: -3px; }
   .experience-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .dining-copy h2 { font-size: clamp(41px, 10vw, 64px); }
   .dining-copy p { margin-top: 16px; }
+  .error-page { grid-template-columns: 1fr; gap: 32px; }
+  .error-page h1 { font-size: clamp(50px, 14vw, 84px); }
+  .error-photo { height: min(76vw, 420px); object-position: 50% 35%; }
   .bistro-hall { height: min(93vw, 46svh); }
   .bistro-intro, .bistro-menu .section-head, .dish-grid, .bistro-visit .wrap { grid-template-columns: 1fr; }
   .bistro-intro {

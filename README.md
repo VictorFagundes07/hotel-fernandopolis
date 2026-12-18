@@ -1,6 +1,6 @@
 # Hotel Fernandópolis
 
-Landing page estática em português. [Abra o site publicado no GitHub Pages](https://victorfagundes07.github.io/hotel-fernandopolis/).
+Site estático do [Hotel Fernandópolis](https://victorfagundes07.github.io/hotel-fernandopolis/) e do [Mediterrâneo Bistrô](https://victorfagundes07.github.io/hotel-fernandopolis/mediterraneo.html).
 
 Para testar localmente, abra `index.html` no navegador ou sirva a pasta com `python -m http.server 8000` e acesse `http://localhost:8000`.
 
@@ -28,7 +28,17 @@ A seção Contato reúne esses canais. Os ícones de WhatsApp e Instagram foram 
 - As 11 imagens de ambientes foram fornecidas para o projeto e estão em `assets/images` no formato WebP. A recepção tem uma variante de 640 px para telas menores.
 - O logotipo vem do motor de reservas e o monograma do ícone vem da imagem pública do perfil. [Motor de reservas do hotel](https://fernandopolis.reservastrul.com.br/) · [Instagram](https://www.instagram.com/hotelfernandopolis/)
 
-As fotos e as fontes são servidas pelo site. Ao trocar o domínio de publicação, atualize os endereços em `canonical`, `og:url` e `og:image` no HTML.
+As fotos e as fontes são servidas pelo site. O arquivo `favicon.ico` contém o monograma em 16, 32, 48 e 96 px. As prévias de compartilhamento usam JPEG de 1200 × 630 px. A página inicial usa `og-image.jpg` e o restaurante usa `assets/images/og-bistro.jpg`.
+
+## Novas páginas e mapa do site
+
+O site não requer Node.js para funcionar. Para atualizar o mapa, use Node.js 22 ou superior na pasta do projeto, sem instalar pacotes.
+
+1. Ao criar uma página, use o cabeçalho de `mediterraneo.html` como referência. Ajuste o título, a descrição, os caminhos e os textos alternativos. Use o mesmo endereço público em `canonical` e `og:url`. Para `eventos/index.html`, use o endereço terminado em `/eventos/`.
+2. Execute `node _scripts/sitemap.mjs` depois de incluir, mover ou excluir páginas. O gerador percorre as subpastas públicas e ignora `404.html`, páginas com `noindex`, dependências e pastas iniciadas por ponto ou sublinhado.
+3. Execute `node _scripts/sitemap.mjs --check` antes de publicar. O comando confere os endereços, a referência ao favicon, a imagem de compartilhamento e se o mapa está atualizado. Inclua o `sitemap.xml` gerado no mesmo commit das páginas.
+
+A página `404.html` usa `<base href="/hotel-fernandopolis/">` para funcionar mesmo em rotas inexistentes com várias subpastas. Para testá-la, sirva o projeto nesse caminho. Ao mudar de domínio ou pasta, atualize a base da página de erro e os endereços absolutos em `canonical`, `og:url`, `og:image` e `twitter:image`. Gere o mapa novamente.
 
 ## Verificação
 
